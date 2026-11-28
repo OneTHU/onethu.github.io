@@ -21,7 +21,7 @@ OneTHU 0.11 支持自由定制主题、壁纸与界面布局，并提供**极简
 - [原型与数据模型](architecture/prototype-and-data.md)
 - [SDK 与服务运行时](architecture/sdk-and-api.md)
 - [CLI、智能体与调度](architecture/cli-and-agents.md)
-- [Gateway 校园网关](architecture/gateway.md) · [OneGUI 架构](architecture/onegui.md)
+- [OneTHU Gateway](architecture/gateway.md) · [OneGUI 架构](architecture/onegui.md)
 - [API 参考与协议](api-reference.md) · [插件 API 完整清单](api-surface.md)
 
 ## 构建与扩展
