@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/smartThise/OneTHU'
 RELEASE = REPO + '/releases/latest'
 MIRROR = 'https://cloud.tsinghua.edu.cn/d/56f78a2a0b144a6ab737/'
+DOWNLOADS = json.loads((ROOT / 'assets/downloads.json').read_text())
+VERSION = escape(DOWNLOADS['version'])
 BRAND = '<span class="brand brand-logo" aria-label="OneTHU"><span class="p">(</span><span class="word"><i>O</i><i>n</i><i>e</i></span><span></span><span class="p"> </span><span class="u">T</span><span class="u">H</span><span class="u">U</span><span class="p">)</span></span>'
 PAGES = {
     'index': ('校园万物，汇于一处。', 'Your campus. In one place.'),
@@ -80,8 +82,8 @@ for lang in ['zh', 'en']:
             f'<!doctype html><html lang="{"en" if en else "zh-CN"}"><head>'
             f'<meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{title} · OneTHU 0.11.4-fix-3</title>'
-            f'<meta name="description" content="{tr("OneTHU 0.11.4-fix-3：三种模式、统一搜索、OH、OneTHU Harness、清小搭与插件。", "OneTHU 0.11.4-fix-3: three modes, unified search, OH, OneTHU Harness, Xiaoda and plugins.")}">'
+            f'<title>{title} · OneTHU {VERSION}</title>'
+            f'<meta name="description" content="OneTHU {VERSION}{tr("：三种模式、统一搜索、OH、OneTHU Harness、清小搭与插件。", ": Three modes, unified search, OH, OneTHU Harness, Xiaoda and plugins.")}">'
             f'<link rel="icon" href="{base}assets/img/icon.png">'
             f'<link rel="canonical" href="https://onethu.github.io/{"en/" if en else ""}{key + ".html" if key != "index" else ""}">'
             f'<link rel="alternate" hreflang="{"zh-CN" if en else "en"}" href="https://onethu.github.io/{key + ".html" if en else "en/" + key + ".html"}">'
@@ -114,7 +116,7 @@ for lang in ['zh', 'en']:
                 f'<section class="hero wrap">'
                 f'<div class="hero-copy">'
                 f'<div class="hero-mark">{BRAND}</div>'
-                f'<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OneTHU 0.11.4-fix-3 / Revolution</p>'
+                f'<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OneTHU {VERSION} / Revolution</p>'
                 f'<h1>{title}</h1>'
                 f'<p class="lead">{tr("学习、生活、灵感。<br>主题、壁纸与布局，都按你的习惯来。", "Study. Campus life. Your next idea.<br>Your themes. Your wallpapers. Your layout.")}</p>'
                 f'<div class="actions">{button(tr("下载 OneTHU", "Download OneTHU"), "download.html", "primary")}{button(tr("清华云盘下载", "Tsinghua Cloud download"), "download.html#cloud-downloads")}</div>'
@@ -191,7 +193,7 @@ for lang in ['zh', 'en']:
         elif key == 'developers':
             body = (
                 f'<section class="wrap section page-intro">'
-                f'<p class="eyebrow">DEVELOPERS / 0.11.4-fix-3</p>'
+                f'<p class="eyebrow">DEVELOPERS / {VERSION}</p>'
                 f'<h1>{title}</h1>'
                 f'<p class="lead">{tr("从一次本地运行，到一个真正融入校园日常的工具。", "From a local checkout to a tool that feels at home on campus.")}</p>'
                 f'<div class="actions">{button(tr("开发文档", "Developer docs"), docs("developers/"), "primary")}{button("GitHub", REPO)}</div>'
@@ -233,7 +235,7 @@ for lang in ['zh', 'en']:
             )
 
         elif key == 'download':
-            downloads = json.loads((ROOT / 'assets/downloads.json').read_text())
+            downloads = DOWNLOADS
             revision = (
                 f'<div class="release-notes" data-reveal>'
                 f'<p class="fine">{tr("0.11.4-fix-3 修复了保留数据升级后因缺少 CLI 目录引起的登录受阻问题，并补齐了清华云盘更新检查所需的原生参数；原有登录态、二次验证与多账号隔离均完好保留，未登录时也可直接检查更新。", "Version 0.11.4-fix-3 fixes a sign-in issue when the CLI data folder is absent after an upgrade, and supplies the native parameter needed for Tsinghua Cloud update checks. Existing sign-in state, 2FA, and account isolation carry over cleanly, and update checks work even before signing in.")}</p>'
@@ -241,6 +243,13 @@ for lang in ['zh', 'en']:
                 f'<p class="fine">{tr("支持从早期正式版直接覆盖升级并保留全部数据与设置；若旧版本遇到登录异常，直接下载下方安装包覆盖安装即可恢复（旧版更新器可能显示兼容版本号 0.11.5，实际安装版本为 0.11.4-fix-3）。", "Upgrade directly over earlier releases with all your data and settings intact. If an older build has trouble signing in, simply install the package below (legacy updaters may display compatibility number 0.11.5 for 0.11.4-fix-3).")}</p>'
                 f'</div>'
             ) if downloads['version'] == '0.11.4-fix-3' else ''
+            if downloads['version'] == '0.11.5':
+                revision = (
+                    f'<div class="release-notes" data-reveal>'
+                    f'<p class="fine">{tr("0.11.5 更新了液态玻璃界面、手机分段栏、校园会话恢复和选课工作台。桌面完整模式可以从独立页面管理 OneTHU Gateway。", "OneTHU 0.11.5 updates the glass interface, phone tabs, campus session recovery, and course registration. A dedicated Gateway page is available in desktop Full mode.")}</p>'
+                    f'<a href="{docs("release-0.11.5/")}">{tr("阅读更新说明", "Read the release notes")}</a>'
+                    f'</div>'
+                )
             body = (
                 f'<section class="wrap section page-intro">'
                 f'<p class="eyebrow">DOWNLOAD / {escape(downloads["version"])}</p>'
@@ -338,7 +347,7 @@ for lang in ['zh', 'en']:
                 f'<section class="section wrap" id="cli-sdk" data-reveal>'
                 f'<h2>OneTHU CLI / SDK</h2>'
                 f'<p class="section-lead">{tr("提供独立命令行、可嵌入 SDK 与 MCP 接口，与桌面端共享账号会话、日程与定时任务；电脑端可按需安装常驻后台，手机端 OH 则直接调用内置应用服务。", "Use the standalone CLI, embeddable SDK, and MCP server with shared sessions, schedules, and tasks—install the resident daemon on desktop when needed, while mobile OH runs straight on built-in app services.")}</p>'
-                f'<div class="actions">{button(tr("CLI 与常驻后台指南", "CLI and resident runtime guide"), docs("onethu-cli/"), "primary")}{button(tr("OH 应用接口与权限", "OH services and permissions"), docs("oh-app-services/"))}{button("macOS CLI ZIP", REPO + "/releases/latest/download/OneTHU-CLI_0.11.4-fix-3_darwin_arm64.zip")}{button("Windows CLI ZIP", REPO + "/releases/latest/download/OneTHU-CLI_0.11.4-fix-3_win32_x64.zip")}{button(tr("CLI / SDK 全部产物", "All CLI / SDK assets"), RELEASE)}</div>'
+                f'<div class="actions">{button(tr("CLI 与常驻后台指南", "CLI and resident runtime guide"), docs("onethu-cli/"), "primary")}{button(tr("OH 应用接口与权限", "OH services and permissions"), docs("oh-app-services/"))}{button("macOS CLI ZIP", REPO + f"/releases/download/v{VERSION}/OneTHU-CLI_{VERSION}_darwin_arm64.zip")}{button("Windows CLI ZIP", REPO + f"/releases/download/v{VERSION}/OneTHU-CLI_{VERSION}_win32_x64.zip")}{button(tr("CLI / SDK 全部产物", "All CLI / SDK assets"), RELEASE)}</div>'
                 f'</section>'
             )
             report = json.loads((ROOT / 'assets/contributors.json').read_text())
@@ -365,7 +374,7 @@ for lang in ['zh', 'en']:
         foot = (
             f'</main><footer class="footer wrap">'
             f'<div class="footer-card">'
-            f'<div class="footer-brand">{BRAND}<span class="release">0.11.4-fix-3 · Revolution</span></div>'
+            f'<div class="footer-brand">{BRAND}<span class="release">{VERSION} · Revolution</span></div>'
             f'<p>{tr("由同学与社区用爱维护的非官方校园工具，具体功能随学校系统与网络状态运行。", "A community-built unofficial campus companion; service availability follows university systems and network access.")}</p>'
             f'<div class="footer-links"><a href="{docs("privacy-and-troubleshooting/")}">{tr("隐私与诊断", "Privacy and diagnostics")}</a><a href="{REPO}">GitHub</a><a href="{docs()}">{tr("文档", "Documentation")}</a><a href="{switch}">{"中文" if en else "English"}</a></div>'
             f'</div></footer></body></html>'
